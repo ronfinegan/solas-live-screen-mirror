@@ -1,0 +1,16 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/app/build/
+/captures
+.externalNativeBuild/
+.cxx/
+
+*.jks
+/.kotlin/
+/app/src/main/cpp/third_party/
+/app/src/main/res/drawable-nodpi/*.png
+/app/src/main/res/mipmap-nodpi/*.png

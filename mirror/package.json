@@ -1,0 +1,12 @@
+{
+  "name": "ptv-mirror-branding",
+  "private": true,
+  "version": "0.8.4",
+  "type": "module",
+  "scripts": {
+    "render": "node scripts/render-brand.mjs"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2"
+  }
+}

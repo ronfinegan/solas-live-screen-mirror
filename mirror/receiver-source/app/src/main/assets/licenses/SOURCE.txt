@@ -1,0 +1,4 @@
+Screen Mirror by Solas Live Limited. Application and receiver modifications are GPL-3.0.
+Source, build scripts and pinned native sources: https://github.com/ronfinegan/solas-live-screen-mirror
+Android AirPlay Server, EmberCast, UxPlay, FFmpeg, libplist, OpenSSL and AndroidX retain their upstream copyright and licence notices.
+OpenSSL 3.4.4 is Apache-2.0: https://github.com/openssl/openssl/tree/openssl-3.4.4

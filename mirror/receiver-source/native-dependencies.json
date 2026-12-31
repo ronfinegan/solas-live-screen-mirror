@@ -1,0 +1,22 @@
+[
+  {
+    "path": "UxPlay",
+    "revision": "462153392f2e30937424922039ff9f0cda5e7b1a",
+    "url": "https://github.com/FDH2/UxPlay.git"
+  },
+  {
+    "path": "ffmpeg",
+    "revision": "38b88335f99e76ed89ff3c93f877fdefce736c13",
+    "url": "https://github.com/FFmpeg/FFmpeg.git"
+  },
+  {
+    "path": "libplist",
+    "revision": "f41b1ea67045e0c09339974d83e389972d84f166",
+    "url": "https://github.com/libimobiledevice/libplist.git"
+  },
+  {
+    "path": "openssl-cmake",
+    "revision": "4edd36a8dab5f85a8f92650b5bdf6e0cab13aab8",
+    "url": "https://github.com/viaduck/openssl-cmake.git"
+  }
+]

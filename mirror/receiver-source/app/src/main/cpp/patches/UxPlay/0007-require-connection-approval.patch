@@ -1,0 +1,28 @@
+diff --git a/lib/raop.h b/lib/raop.h
+--- a/lib/raop.h
++++ b/lib/raop.h
+@@ -83,6 +83,7 @@
+   
+     /* Optional but recommended callback functions (probably not optional, check this)*/
+     void  (*conn_init)(void *cls);
++    int   (*conn_authorize)(void *cls, const char *remote_address);
+     void  (*conn_destroy)(void *cls);
+   //void  (*conn_teardown)(void *cls, bool *teardown_96, bool *teardown_110 ); /*not used */
+     void  (*audio_flush)(void *cls);
+diff --git a/lib/raop.c b/lib/raop.c
+--- a/lib/raop.c
++++ b/lib/raop.c
+@@ -134,6 +134,13 @@
+     raop_conn_t *conn = NULL;
+     char ip_address[40] = { '\0' };
+     assert(raop);
++
++    utils_ipaddress_to_string(remotelen, remote, zone_id, ip_address, (int) sizeof(ip_address));
++    if (raop->callbacks.conn_authorize &&
++        !raop->callbacks.conn_authorize(raop->callbacks.cls, ip_address)) {
++        logger_log(raop->logger, LOGGER_INFO, "Connection denied from %s", ip_address);
++        return NULL;
++    }
+ 
+     conn = calloc(1, sizeof(raop_conn_t));
+     if (!conn) {

@@ -1,0 +1,71 @@
+diff --git a/lib/http_handlers.h b/lib/http_handlers.h
+index 7123c96..41616bc 100644
+--- a/lib/http_handlers.h
++++ b/lib/http_handlers.h
+@@ -156,6 +156,32 @@ http_handler_stop(raop_conn_t *conn, http_request_t *request, http_response_t *r
+     raop->callbacks.on_video_stop(raop->callbacks.cls);
+ }
+ 
++/* AirPlay still-photo endpoint used by iPhone and iPad Photos. */
++static void
++http_handler_photo(raop_conn_t *conn, http_request_t *request, http_response_t *response,
++                   char **response_data, int *response_datalen) {
++    const char *method = http_request_get_method(request);
++    if (!strcmp(method, "PUT")) {
++        int datalen = 0;
++        const char *data = http_request_get_data(request, &datalen);
++        if (!data || datalen <= 0 || datalen > 25 * 1024 * 1024) {
++            http_response_init(response, "HTTP/1.1", 400, "Bad Request");
++            return;
++        }
++        if (conn->raop->callbacks.photo_process) {
++            conn->raop->callbacks.photo_process(conn->raop->callbacks.cls, data, datalen);
++        }
++    } else if (!strcmp(method, "DELETE")) {
++        if (conn->raop->callbacks.photo_clear) {
++            conn->raop->callbacks.photo_clear(conn->raop->callbacks.cls);
++        }
++    } else {
++        http_response_init(response, "HTTP/1.1", 405, "Method Not Allowed");
++    }
++    (void)response_data;
++    (void)response_datalen;
++}
++
+ /* handles PUT /setProperty http requests from Client to Server */
+ 
+ static void
+diff --git a/lib/raop.c b/lib/raop.c
+index 5936f43..ca43b6c 100644
+--- a/lib/raop.c
++++ b/lib/raop.c
+@@ -477,9 +477,15 @@ conn_request(void *ptr, http_request_t *request, http_response_t **response) {
+                 handler = &http_handler_playback_info;
+             }
+         } else if (!strcmp(method, "PUT")) {
+-            if (!strncmp (url, "/setProperty?", strlen("/setProperty?"))) {
++            if (!strcmp(url, "/photo")) {
++                handler = &http_handler_photo;
++            } else if (!strncmp (url, "/setProperty?", strlen("/setProperty?"))) {
+                 handler = &http_handler_set_property;
+             }
++        } else if (!strcmp(method, "DELETE")) {
++            if (!strcmp(url, "/photo")) {
++                handler = &http_handler_photo;
++            }
+         }
+     } else if (hls_request) {
+         handler = &http_handler_hls;
+diff --git a/lib/raop.h b/lib/raop.h
+index 02aa12b..5c375c8 100644
+--- a/lib/raop.h
++++ b/lib/raop.h
+@@ -93,6 +93,8 @@ struct raop_callbacks_s {
+     void  (*audio_set_metadata)(void *cls, const void *buffer, int buflen);
+     void  (*audio_set_coverart)(void *cls, const void *buffer, int buflen);
+     void  (*audio_stop_coverart_rendering) (void* cls);
++    void  (*photo_process)(void *cls, const void *buffer, int buflen);
++    void  (*photo_clear)(void *cls);
+     void  (*audio_remote_control_id)(void *cls, const char *dacp_id, const char *active_remote_header);
+     void  (*audio_set_progress)(void *cls, uint32_t *start, uint32_t *curr, uint32_t *end);
+     void  (*audio_get_format)(void *cls, unsigned char *ct, unsigned short *spf, bool *usingScreen, bool *isMedia, uint64_t *audioFormat);

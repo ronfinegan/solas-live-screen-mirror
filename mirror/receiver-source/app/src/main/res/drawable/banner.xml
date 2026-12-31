@@ -1,0 +1,32 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <path android:fillColor="#101817" android:pathData="M0,0 H320 V180 H0 Z" />
+    <path android:fillColor="#1E2A27"
+        android:pathData="M12,10 H308 C309.1,10 310,10.9 310,12 V168 C310,169.1 309.1,170 308,170 H12 C10.9,170 10,169.1 10,168 V12 C10,10.9 10.9,10 12,10 Z" />
+    <path android:fillColor="#31504A" android:pathData="M10,10 H16 V170 H10 Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#76DFD1"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M55,59 H100 C104.4,59 108,62.6 108,67 V113 C108,117.4 104.4,121 100,121 H81" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#76DFD1"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:pathData="M38,92 C52.4,92 64,103.6 64,118 M38,105 C45.2,105 51,110.8 51,118" />
+    <path android:fillColor="#76DFD1"
+        android:pathData="M38,113 A5,5 0,1 1,38,123 A5,5 0,1 1,38,113 Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#F0F6F3"
+        android:strokeWidth="3.3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M126,102 V78 H138 M126,90 H136 M143,78 H152 M147.5,78 V102 M143,102 H152 M158,102 V78 H166 C171,78 173,81 173,85 C173,89 170,91 166,91 H158 M166,91 L174,102 M180,78 H190 M180,78 V102 H190 M180,90 H188 M197,102 V78 L204,90 L211,78 V102 M217,78 H226 M221.5,78 V102 M217,102 H226 M232,102 V78 H240 C245,78 247,81 247,85 C247,89 244,91 240,91 H232 M240,91 L248,102 M254,102 V78 H262 C267,78 269,81 269,85 C269,89 266,91 262,91 H254 M262,91 L270,102 M278,78 H284 C288,78 291,81 291,85 V95 C291,99 288,102 284,102 H278 C274,102 272,99 272,95 V85 C272,81 274,78 278,78 M297,102 V78 H305 C310,78 312,81 312,85 C312,89 309,91 305,91 H297 M305,91 L313,102" />
+</vector>

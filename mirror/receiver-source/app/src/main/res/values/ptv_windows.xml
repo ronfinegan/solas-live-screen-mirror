@@ -1,0 +1,7 @@
+<resources>
+    <string name="ptv_windows_button">Windows · Win + K</string>
+    <string name="ptv_windows_hint">Open Windows mirroring, then press Win + K on your PC. For Mac, use AirPlay Start.</string>
+    <string name="ptv_windows_busy">Disconnect the current sender before switching to Windows.</string>
+    <string name="ptv_windows_unavailable_title">Windows mirroring unavailable</string>
+    <string name="ptv_windows_unavailable">This Fire TV does not expose the supported Display Mirroring receiver. Check Settings → Display &amp; Sounds → Enable Display Mirroring. Windows + K also requires a Miracast-compatible PC.</string>
+</resources>
