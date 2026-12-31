@@ -292,9 +292,9 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
                         "Free demo: 1 minute remaining in this session", android.widget.Toast.LENGTH_LONG).show()
                 io.github.jqssun.airplay.DemoSession.Event.EXPIRED -> {
                     android.widget.Toast.makeText(this@AirPlayService,
-                        "10-minute demo ended. Screen Mirror Unlimited has no time limit or ads.",
+                        "5-minute demo ended. Screen Mirror Unlimited has no time limit or ads.",
                         android.widget.Toast.LENGTH_LONG).show()
-                    log("Free demo expired after 10 minutes")
+                    log("Free demo expired after 5 minutes")
                     stopServer()
                     // A bound service may survive stopSelf; keep monitoring so a
                     // later receiver session gets its own timer. onDestroy cancels it.

@@ -705,7 +705,7 @@ private fun OverviewContent(
         Text(
             if (io.github.jqssun.airplay.BuildConfig.UNLIMITED)
                 "Unlimited mirroring · No ads"
-            else "Free demo · 10 minutes per session · No ads · Unlimited edition €4.99",
+            else "Free demo · 5 minutes per session · No ads · Unlimited edition €4.99",
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp),
             style = MaterialTheme.typography.bodyMedium
         )

@@ -9,8 +9,8 @@ class DemoSession(private val unlimited: Boolean) {
         if (!active || unlimited) { startedAt = null; warned = false; return Event.NONE }
         val start = startedAt ?: now.also { startedAt = it }
         val elapsed = now - start
-        if (elapsed >= 600_000L) return Event.EXPIRED
-        if (elapsed >= 540_000L && !warned) { warned = true; return Event.WARNING }
+        if (elapsed >= 300_000L) return Event.EXPIRED
+        if (elapsed >= 240_000L && !warned) { warned = true; return Event.WARNING }
         return Event.NONE
     }
 }
