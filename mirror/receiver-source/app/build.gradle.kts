@@ -14,6 +14,7 @@ val localProps = Properties().apply {
 
 // Optional UI-only builds may reuse locally verified, unchanged native libraries.
 val ptvNativeLibraries = providers.gradleProperty("ptvNativeLibraries").orNull?.let { file(it) }
+val unlimitedEdition = providers.gradleProperty("ptvUnlimited").orNull == "true"
 val allAbis = listOf("arm64-v8a", "armeabi-v7a")
 
 android {
@@ -34,10 +35,13 @@ android {
 
     defaultConfig {
         applicationId = "com.ptv.mirror"
+        if (unlimitedEdition) applicationId = "com.ptv.mirror.unlimited"
+        buildConfigField("boolean", "UNLIMITED", unlimitedEdition.toString())
+        manifestPlaceholders["editionLabel"] = if (unlimitedEdition) "Screen Mirror Unlimited" else "Screen Mirror Free Demo"
         minSdk = 24
         targetSdk = 36
-        versionCode = 17
-        versionName = "0.8.4"
+        versionCode = 18
+        versionName = "0.8.5"
 
         externalNativeBuild {
             cmake {
@@ -97,6 +101,7 @@ android {
     }
 
     buildFeatures {
+        buildConfig = true
         compose = true
         prefab = ptvNativeLibraries == null
     }

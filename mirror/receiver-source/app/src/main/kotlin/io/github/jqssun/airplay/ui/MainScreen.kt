@@ -702,6 +702,15 @@ private fun OverviewContent(
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
+        Text(
+            if (io.github.jqssun.airplay.BuildConfig.UNLIMITED)
+                "Unlimited mirroring · No ads"
+            else "Free demo · 10 minutes per session · No ads · Unlimited edition €4.99",
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp),
+            style = MaterialTheme.typography.bodyMedium
+        )
+        Text("Windows + K uses Fire TV’s built-in receiver; the demo timer does not apply.",
+            modifier = Modifier.padding(horizontal = 20.dp), style = MaterialTheme.typography.bodySmall)
         // content area
         Box(
             modifier = Modifier

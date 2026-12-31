@@ -22,8 +22,8 @@ def apply(receiver):
     if 'applicationId = "com.ptv.mirror"' not in code:
         raise SystemExit('Expected the prepared PTV Mirror receiver; no source was changed.')
     version = re.search(r'versionCode = (\d+)', code)
-    if not version or int(version.group(1)) not in (15, 16, 17):
-        raise SystemExit('Expected PTV Mirror 0.8.2–0.8.4. Review the current version before applying.')
+    if not version or int(version.group(1)) not in (15, 16, 17, 18):
+        raise SystemExit('Expected PTV Mirror 0.8.2–0.8.5. Review the current version before applying.')
     generated = ROOT / 'generated'
     for name in ('icon', 'foreground', 'banner', 'mark'):
         if not (generated / f'solas_mirror_{name}.png').is_file():
@@ -77,8 +77,8 @@ def apply(receiver):
         ET.indent(tree, space='    ')
         tree.write(p, encoding='utf-8', xml_declaration=True)
     shutil.copyfile(ROOT / 'branding/SolasTheme.kt', theme)
-    code = re.sub(r'versionCode = \d+', 'versionCode = 17', code, count=1)
-    code = re.sub(r'versionName = "[^"]+"', 'versionName = "0.8.4"', code, count=1)
+    code = re.sub(r'versionCode = \d+', 'versionCode = 18', code, count=1)
+    code = re.sub(r'versionName = "[^"]+"', 'versionName = "0.8.5"', code, count=1)
     build.write_text(code)
     source = screen.read_text()
     if 'R.drawable.solas_mirror_mark' not in source:
@@ -108,7 +108,7 @@ def apply(receiver):
             renamed = text.replace('PTV Mirror', 'Screen Mirror').replace('IPTV Mirror', 'Screen Mirror')
             if renamed != text:
                 path.write_text(renamed)
-    print('Applied Solas Live branding and the Screen Mirror app name (0.8.4).')
+    print('Applied Solas Live branding and the Screen Mirror app name (0.8.5).')
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

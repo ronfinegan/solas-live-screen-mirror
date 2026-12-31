@@ -281,8 +281,31 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
         return LocalBinder()
     }
 
+    private val demoSession = io.github.jqssun.airplay.DemoSession(io.github.jqssun.airplay.BuildConfig.UNLIMITED)
+    private val demoTick = object : Runnable {
+        override fun run() {
+            val active = _mirroringActive.value || _videoPlaybackActive.value ||
+                (_audioOnly.value && _connectionCount.value > 0) || phoneMirrorActive
+            when (demoSession.tick(active, android.os.SystemClock.elapsedRealtime())) {
+                io.github.jqssun.airplay.DemoSession.Event.WARNING ->
+                    android.widget.Toast.makeText(this@AirPlayService,
+                        "Free demo: 1 minute remaining in this session", android.widget.Toast.LENGTH_LONG).show()
+                io.github.jqssun.airplay.DemoSession.Event.EXPIRED -> {
+                    android.widget.Toast.makeText(this@AirPlayService,
+                        "10-minute demo ended. Screen Mirror Unlimited has no time limit or ads.",
+                        android.widget.Toast.LENGTH_LONG).show()
+                    stopServer()
+                    return
+                }
+                else -> Unit
+            }
+            _mainHandler.postDelayed(this, 1000L)
+        }
+    }
+
     override fun onCreate() {
         super.onCreate()
+        _mainHandler.post(demoTick)
         _trustedAddresses.value = prefs.getStringSet(Prefs.TRUSTED_ADDRESSES, emptySet())?.toSet().orEmpty()
         val (networkSignature, address) = currentNetwork()
         activeNetworkSignature = networkSignature
@@ -775,6 +798,7 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
     }
 
     override fun onDestroy() {
+        _mainHandler.removeCallbacks(demoTick)
         _mainHandler.removeCallbacks(networkChanged)
         runCatching { connectivity.unregisterNetworkCallback(networkCallback) }
         stopServer()
