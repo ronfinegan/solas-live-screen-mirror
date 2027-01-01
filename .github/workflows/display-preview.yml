@@ -1,0 +1,30 @@
+name: Solas Live Display preview
+on:
+  push:
+    paths: ['display/**', '.github/workflows/display-preview.yml']
+  pull_request:
+    paths: ['display/**', '.github/workflows/display-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android tools
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Core tests
+        run: bash display/test.sh
+      - name: Build preview APK
+        run: bash display/scripts/build-preview.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: solas-live-display-preview
+          path: display/app/build/manual/solas-live-display-0.1.0-preview-debug.apk
+          retention-days: 30
